@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="简洁优雅的在线待办事项清单，支持添加、删除、标记完成，数据自动保存">
+    <title>✅ 待办清单 | Todo App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts 字体优化 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'><path d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部标题 -->
+        <header class="header">
+            <div class="header-icon">
+                <i class="fas fa-check-double"></i>
+            </div>
+            <h1>待办清单</h1>
+            <p class="subtitle">高效管理每一天</p>
+        </header>
+
+        <!-- 任务输入区域 -->
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="todoInput" placeholder="写下来要做的事情..." autocomplete="off">
+                <button id="addBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>添加</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 任务列表区域 -->
+        <div class="todo-section">
+            <div class="todo-header">
+                <span class="todo-title"><i class="fas fa-list-ul"></i> 我的任务</span>
+                <button id="clearCompletedBtn" class="clear-btn">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>清除已完成</span>
+                </button>
+            </div>
+            
+            <div class="todo-list-container">
+                <ul id="todoList" class="todo-list">
+                    <!-- 动态渲染的任务列表会显示在这里 -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- 统计区域 -->
+        <div class="stats-section">
+            <div class="stats-card">
+                <div class="stat-item">
+                    <span class="stat-label">全部任务</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">未完成</span>
+                    <span class="stat-value" id="pendingCount">0</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">已完成</span>
+                    <span class="stat-value" id="completedCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部提示 -->
+        <footer class="footer">
+            <p>💡 点击复选框标记完成 · 点击删除按钮移除任务</p>
+            <p class="copyright">数据自动保存到本地</p>
+        </footer>
+    </div>
+
+    <!-- 空状态模板（通过JS动态显示） -->
+    <template id="emptyTemplate">
+        <div class="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <p>暂无任务，添加一条吧~</p>
+        </div>
+    </template>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
